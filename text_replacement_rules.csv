@@ -1,0 +1,87 @@
+Issue Description,Issue Regex,Resolution Regex
+Underscore in Direction,\b(\d+)_(North|South|East|West)\b,\1-\2
+Remove all periods,(?<!\d\.)\.(?!\d),
+"Replace ""Ua"" with ""UA""",\b[Uu][Aa]\b,UA
+"Replace ""Bu"" with ""BU"" (Incase of State highways)",\b[Bb][Uu]\b,BU
+"Replace ""Bi"" with ""BI""",\b[Bb][Ii]\b,BI
+"Replace ""BL"" with ""Blvd""",\b[Bb][Ll]\b,Blvd
+"Replace ""C/L"" with ""County line""",\b[Cc]/[Ll]\b,County line
+"Replace ""Cl"" with ""CL"" (or ""County Line""?)",\b[Cc][Ll]\b,CL
+"Replace ""CO"" with ""County""",\b[Cc][Oo]\b,County
+"Normalize ""Districtwide"" variants",\b([Dd]istrict\s?[Ww]ide|[Dd]istrcit\s?[Ww]ide)\b,Districtwide
+"Replace ""Lp"" with ""LP""",\b[Ll][Pp]\b,LP
+"Replace ""MI"" with ""Mi""",\b[Mm][Ii]\b,Mi
+"Replace ""Mpo"" or ""mpo"" with ""MPO""",\b[Mm][Pp][Oo]\b,MPO
+"Replace ""Us"" with ""US""",\b[Uu][Ss]\b,US
+"Standardize ""Re11"" variants to ""RE 11""",\b[Rr][Ee]\s?(\d+)\b,RE \1
+"Standardize ""Bs11"" variants to ""BS 11""",\b[Bb][Ss]\s?(\d+)\b,BS \1
+"Standardize ""Br11"" variants to ""BR 11""",\b[Bb][Rr]\s?(\d+)\b,BR \1
+"Standardize ""Rm11"" variants to ""RM 11""",\b[Rr][Mm]\s?(\d+)\b,RM \1
+"Standardize ""Rr11"" variants to ""RR 11""",\b[Rr][Rr]\s?(\d+)\b,RR \1
+"Standardize ""Cr11"" variants to ""CR 11""",\b[Cc][Rr]\s?(\d+)\b,CR \1
+"Standardize ""Ss11"" variants to ""SS 11""",\b[Ss][Ss]\s?(\d+)\b,SS \1
+"Standardize ""fm11"" variants to ""FM 11""",\b[Ff][Mm]\s?(\d+)\b,FM \1
+"Standardize ""Sh11"" variants to ""SH 11""",\b[Ss][Hh]\s?(\d+)\b,SH \1
+"Standardize ""SL116"" variants to ""SL 116""",\b[Ss][Ll]\s?(\d+)\b,SL \1
+"Replace ""N"" with ""North""",\bN\b,North
+"Replace ""S"" with ""South""",\bS\b,South
+"Replace ""E"" with ""East""",\bE\b,East
+"Replace ""W"" with ""West""",\bW\b,West
+"Remove hyphen from US highways (e.g., US-290 → US 290)",\b[Uu][Ss]-(\d+)\b,US \1
+"Replace cases like ""Us380"" to ""US 380""",\b[Uu][Ss](\d+)\b,US \1
+Add space after comma if not already present,",(?=\S)",", "
+"Replace ""Bus"" with ""BUS""",\b[Bb][Uu][Ss]\b,BUS
+"Replace ""Elk"" with ""ELK""",\b[Ee][Ll][Kk]\b,ELK
+"Replace ""Ecl"" with ""ECL""",\b[Ee][Cc][Ll]\b,ECL
+"Replace ""Elm"" with ""ELM""",\b[Ee][Ll][Mm]\b,ELM
+"Replace ""sbl"" with ""southbound lanes""",\b[Ss][Bb][Ll]\b,southbound lanes
+"Replace ""nbl"" with ""northbound lanes""",\b[Nn][Bb][Ll]\b,northbound lanes
+"Replace ""ebl"" with ""eastbound lanes""",\b[Ee][Bb][Ll]\b,eastbound lanes
+"Replace ""wbl"" with ""westbound lanes""",\b[Ww][Bb][Ll]\b,westbound lanes
+"Replace ""Rd"", ""RD"", or ""Rd."" with ""Road""",\b[Rr][Dd]\.?(?![a-zA-Z]),Road
+"Replace ""St"", ""ST"", or ""St."" with ""Street"" (except in ordinal numbers like ""51st"")",\b[Ss][Tt]\.?(?![a-zA-Z]),Street
+"Replace ""Dr"", ""DR"", ""Dr."", or standalone ""D"" with ""Drive""",\b[Dd][Rr]\.?(?![a-zA-Z]),Drive
+"Replace ""Ln"", ""LN"", or ""Ln."" with ""Lane""",\b[Ll][Nn]\.?(?![a-zA-Z]),Lane
+"Replace ""Pkwy"" or ""pkwy"" with ""Parkway""",\b[Pp][Kk][Ww][Yy]\b,Parkway
+"Replace ""Ave"", ""AVE"", or ""Ave."" with ""Avenue""",\b[Aa][Vv][Ee]\.?(?![a-zA-Z]),Avenue
+"Replace ""osr"" (any case) with ""OSR""",\b[oO][sS][rR]\b,OSR
+"Replace ""jct"" (any case) with ""Junction""",\b[jJ][cC][tT]\b,Junction
+"Add leading zero to decimals like "".9"" → ""0.9""",(?<!\d)\.(\d+)\b,0.\1
+"Replace ""Mile"" or ""Miles"" with ""Mi""",\b[Mm]iles?\b,Mi
+"Exception rule for ""Mile 12""",\b[Mm][Ii]\s12\b,Mile 12
+"Exception rule for ""Mile 5""",\b[Mm][Ii]\s5\b,Mile 5
+"Replace ""IH"" with ""I-"" in highway references (e.g., ""IH 35"" to ""I-35"", ""IH 35W"" to ""I-35W"", ""Ih-65W"" to ""I-65W"")",\b[Ii][Hh][\s-]?(\d+[a-zA-Z]?)\b,I-\1
+"Replace ""Sh35"" with ""SH 35""",\b[Ss][Hh](\d+)\b,SH \1
+"Replace ""Bnsf"" (any case) with ""BNSF""",\b[Bb][Nn][Ss][Ff]\b,BNSF
+"Replace ""SW"" with ""Southwest""",\b[Ss][Ww]\b,Southwest
+"Replace ""NW"" with ""Northwest""",\b[Nn][Ww]\b,Northwest
+"Replace ""SE"" with ""Southeast""",\b[Ss][Ee]\b,Southeast
+"Replace ""NE"" with ""Northeast""",\b[Nn][Ee]\b,Northeast
+"Lowercase ""At"" when not at sentence start",(?<!^)At\b,at
+"Capitalize ""at"" at the beginning of the string",^at\b,At
+"Capitalize ""at"" after a period and space",(?<=\. )at\b,At
+"Lowercase ""And"" when not at sentence start",(?<!^)And\b,and
+"Capitalize ""and"" at the beginning of the string",^and\b,And
+"Capitalize ""and"" after a period and space",(?<=\. )and\b,And
+"Replace ""ecl"" with ""East county line"" at start of string",^[Ee][Cc][Ll]\b,East county line
+"Replace ""ecl"" with ""East county line"" after a period and space",(?<=\. )[Ee][Cc][Ll]\b,East county line
+"Replace ""South Frontage Road"" with ""south frontage road"" at the middle of string",\b[Ss]outh\s[Ff]rontage\s[Rr]oad\b,south frontage road
+"Replace ""South Frontage Road"" with ""south frontage road"" at the start of string",^[Ss]outh\s[Ff]rontage\s[Rr]oad\b,South frontage road
+"Replace ""sbfr"" with ""southbound frontage road"" at the middle of string",\b[Ss][Bb][Ff][Rr]\b,southbound frontage road
+"Replace ""sbfr"" with ""Southbound frontage road"" at start of string",^[Ss][Bb][Ff][Rr]\b,Southbound frontage road
+"Replace ""sbfr"" with ""Southbound frontage road"" after a period and space",(?<=\. )[Ss][Bb][Ff][Rr]\b,Southbound frontage road
+"Lowercase ""In"" when not at sentence start",(?<!^)In\b,in
+"Capitalize ""in"" at the beginning of the string",^in\b,In
+"Capitalize ""in"" after a period and space",(?<=\. )in\b,In
+"Lowercase ""On"" when not at sentence start",(?<!^)On\b,on
+"Capitalize ""on"" at the beginning of the string",^on\b,On
+"Capitalize ""on"" after a period and space",(?<=\. )on\b,On
+"Replace ""51St"" with ""51st""",\b(\d+)[Ss][Tt]\b,\1st
+"Replace ""7Th"" with ""7th""",\b(\d+)[Tt][Hh]\b,\1th
+"Replace ""2Nd"" with ""2nd""",\b(\d+)[Nn][Dd]\b,\1nd
+"Replace ""3Rd"" with ""3rd""",\b(\d+)[Rr][Dd]\b,\1rd
+"Replace ""BNDRY"" with ""Boundary""",\bBNDRY\b,Boundary
+"Replace ""INTERSEC"" with ""Intersection""",\b[Ii][Nn][Tt][Ee][Rr][Ss][Ee][Cc]\b,Intersection
+"Replace ""@"" with ""at""",\s@\s?, at 
+"Replace ""Martin Luther King Blvd"" to ""Martin Luther King Jr Blvd""",Martin Luther King Blvd,Martin Luther King Jr Blvd
+"Replace ""Southwest Bypass"" with ""SW Bypass""",\bSouthwest Bypass\b,SW Bypass
